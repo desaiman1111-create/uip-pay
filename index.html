@@ -5,23 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pay Shree Shiv Design Gallery</title>
   <style>
-    body { font-family: Arial, sans-serif; text-align: center; padding: 40px 20px; background: #f4f6f9; }
-    .card { background: #fff; padding: 30px; border-radius: 12px; max-width: 400px; margin: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    h2 { color: #1A365D; margin-bottom: 10px; }
-    .btn { display: inline-block; margin-top: 20px; padding: 14px 28px; background: #1A73E8; color: #fff; text-decoration: none; font-size: 16px; font-weight: bold; border-radius: 8px; }
+    body { font-family: Arial, sans-serif; text-align: center; padding: 30px 15px; background: #f4f6f9; margin: 0; }
+    .card { background: #fff; padding: 28px 20px; border-radius: 14px; max-width: 380px; margin: auto; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+    h2 { color: #1A365D; margin: 0 0 8px 0; font-size: 20px; }
+    p { color: #555; font-size: 14px; margin: 8px 0; }
+    input[type="number"] { width: 85%; padding: 12px; font-size: 18px; border: 2px solid #1A365D; border-radius: 8px; text-align: center; margin: 12px 0; outline: none; }
+    .btn { display: inline-block; margin-top: 10px; padding: 13px 26px; background: #1A73E8; color: #fff; text-decoration: none; font-size: 16px; font-weight: bold; border-radius: 8px; border: none; cursor: pointer; width: 90%; box-sizing: border-box; }
+    .btn-green { background: #137333; }
+    #paymentArea { display: none; margin-top: 18px; }
+    .qr-box { margin: 12px auto; padding: 10px; border: 1px solid #e0e0e0; border-radius: 10px; display: inline-block; background: #fff; }
+    .qr-box img { width: 200px; height: 200px; display: block; }
+    .amt-badge { font-size: 20px; font-weight: bold; color: #137333; background: #e6f4ea; padding: 6px 14px; border-radius: 6px; display: inline-block; margin-bottom: 8px; }
+    .upi-id { font-weight: bold; color: #1A365D; background: #eef3f8; padding: 6px 12px; border-radius: 6px; display: inline-block; font-size: 13px; margin: 6px 0; }
+    .note { font-size: 12px; color: #777; margin-top: 14px; }
   </style>
-  <script>
-    window.onload = function() {
-      window.location.href = "upi://pay?pa=subhashdhameliya94@okaxis&pn=Shree%20Shiv%20Design%20Gallery&cu=INR";
-    };
-  </script>
 </head>
 <body>
   <div class="card">
     <h2>Shree Shiv Design Gallery</h2>
-    <p>તમારી UPI પેમેન્ટ એપ ખૂલી રહી છે...</p>
-    <p>જો એપ જાતે ના ખૂલે, તો નીચેના બટન પર ક્લિક કરો:</p>
-    <a class="btn" href="upi://pay?pa=subhashdhameliya94@okaxis&pn=Shree%20Shiv%20Design%20Gallery&cu=INR">Pay Now (UPI)</a>
+    <p>તમારી ફી ની રકમ (₹) લખો:</p>
+
+    <input type="number" id="amountInput" placeholder="દા.ત. 1000" min="1">
+    <br>
+    <button class="btn" onclick="generatePayment()">Generate QR & Pay</button>
+
+    <div id="paymentArea">
+      <div class="amt-badge" id="amtText"></div>
+      <br>
+      <div class="qr-box">
+        <img id="qrImage" src="" alt="UPI QR Code">
+      </div>
+      <br>
+      <div class="upi-id">subhashdhameliya94@okaxis</div>
+      <br>
+      <a class="btn btn-green" id="upiLink" href="#">Pay Now (GPay / PhonePe)</a>
+      <p class="note">પેમેન્ટ કર્યા પછી Google Form માં સ્ક્રીનશોટ અપલોડ કરવાનું ભૂલતા નહીં.</p>
+    </div>
   </div>
+
+  <script>
+    function generatePayment() {
+      var amt = document.getElementById("amountInput").value.trim();
+      if (!amt || Number(amt) <= 0) {
+        alert("કૃપા કરીને સાચી રકમ (₹) લખો.");
+        return;
+      }
+
+      var upiUrl = "upi://pay?pa=subhashdhameliya94@okaxis&pn=Shree%20Shiv%20Design%20Gallery&am=" + encodeURIComponent(amt) + "&cu=INR";
+      var qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(upiUrl);
+
+      document.getElementById("amtText").innerText = "Amount: ₹ " + amt;
+      document.getElementById("qrImage").src = qrUrl;
+      document.getElementById("upiLink").href = upiUrl;
+      document.getElementById("paymentArea").style.display = "block";
+    }
+  </script>
 </body>
 </html>
